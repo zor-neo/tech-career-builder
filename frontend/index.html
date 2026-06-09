@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Career Builder</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              paper: "#F7F1E5",
+              sheet: "#FFFDF7",
+              ink: "#1F2623",
+              line: "#D7CCB8",
+              moss: "#596B4E",
+              rust: "#9D5C3D",
+              gold: "#B78D3B",
+              smoke: "#6E716A"
+            },
+            boxShadow: {
+              print: "0 18px 45px rgba(31, 38, 35, 0.08)"
+            }
+          }
+        }
+      };
+    </script>
+    <style>
+      body { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .serif { font-family: Georgia, "Times New Roman", serif; }
+      .term { border-bottom: 1px dotted #9D5C3D; cursor: help; position: relative; }
+      .term:focus { outline: 2px solid #B78D3B; outline-offset: 2px; }
+      .term:hover::after, .term:focus::after {
+        background: #1F2623;
+        border-radius: 6px;
+        bottom: calc(100% + 8px);
+        color: #FFFDF7;
+        content: attr(data-tip);
+        font-family: ui-sans-serif, system-ui, sans-serif;
+        font-size: 12px;
+        left: 0;
+        line-height: 1.35;
+        padding: 8px 10px;
+        position: absolute;
+        width: min(260px, 80vw);
+        z-index: 40;
+      }
+      .dragging { opacity: .45; }
+      .choice-copy {
+        color: #3F463F;
+        font-size: 0.94rem;
+        font-weight: 400;
+        line-height: 1.45;
+      }
+      @media (max-width: 640px) {
+        .choice-copy { font-size: 0.92rem; line-height: 1.45; }
+      }
+      @media (min-width: 1024px) {
+        body.is-discovery { overflow: hidden; }
+        .app-shell {
+          height: 100vh;
+          min-height: 100vh;
+          overflow: hidden;
+        }
+        #app {
+          min-height: 0;
+          overflow: hidden;
+        }
+        .discovery-screen {
+          height: calc(100vh - 112px);
+          min-height: 0;
+          overflow: hidden;
+        }
+        .question-card,
+        .answer-area {
+          min-height: 0;
+        }
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-paper text-ink">
+    <main class="app-shell mx-auto min-h-screen w-full max-w-6xl px-4 py-4 sm:px-6 lg:px-8 lg:py-3">
+      <header class="border-b border-line pb-4 lg:pb-3">
+        <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-[0.28em] text-rust">Career Builder</p>
+            <h1 class="serif mt-1 text-4xl font-semibold tracking-normal md:text-5xl lg:text-4xl">The Discovery Gazette</h1>
+          </div>
+          <nav class="flex flex-wrap items-center gap-2">
+            <button id="dashboardBtn" class="border border-line bg-sheet px-3 py-1.5 text-sm font-semibold hover:border-moss hover:text-moss">Home</button>
+            <button id="marketBtn" class="border border-line bg-sheet px-3 py-1.5 text-sm font-semibold hover:border-moss hover:text-moss">Career Map</button>
+            <button id="startBtn" class="bg-ink px-3 py-1.5 text-sm font-semibold text-sheet hover:bg-moss">Begin</button>
+          </nav>
+        </div>
+      </header>
+
+      <section id="app" class="py-5 lg:py-3"></section>
+    </main>
+
+    <button id="chatButton" class="fixed bottom-5 right-5 z-30 h-14 w-14 rounded-full border border-line bg-ink text-sm font-bold text-sheet shadow-print hover:bg-moss" aria-label="Open career guide">AI</button>
+    <aside id="chatPanel" class="fixed bottom-24 right-5 z-30 hidden w-[min(360px,calc(100vw-2.5rem))] border border-line bg-sheet p-5 shadow-print">
+      <h2 class="serif text-2xl font-semibold">Career Guide</h2>
+      <p class="mt-2 text-sm leading-6 text-smoke">A Gemini-powered guide will appear here in the next iteration. It will explain results, terms, and next study steps without changing your score.</p>
+    </aside>
+
+    <template id="emptyDashboardTemplate">
+      <div class="grid gap-6 lg:grid-cols-[1.25fr_0.75fr]">
+        <article class="border border-line bg-sheet p-7 shadow-print">
+          <p class="text-xs font-semibold uppercase tracking-[0.24em] text-rust">Opening Edition</p>
+          <h2 class="serif mt-3 text-4xl font-semibold leading-tight">A gentler way into tech careers.</h2>
+          <p class="mt-4 max-w-2xl leading-7 text-smoke">Answer everyday situations. The app reads patterns quietly, then translates them into realistic tech paths only when the picture is clearer.</p>
+          <button data-action="start" class="mt-6 bg-ink px-5 py-3 text-sm font-semibold text-sheet hover:bg-moss">Start the discovery</button>
+        </article>
+        <aside class="border-y border-line py-6 lg:border-y-0 lg:border-l lg:pl-6">
+          <h3 class="serif text-2xl font-semibold">Today's Method</h3>
+          <div class="mt-4 space-y-4 text-sm leading-6 text-smoke">
+            <p>Questions begin broad, then become clearer only when your pattern is ready.</p>
+            <p>Personal context is optional and used only to shape a realistic learning path.</p>
+            <p>Any technical term that appears has a plain-language explanation.</p>
+          </div>
+        </aside>
+      </div>
+    </template>
+
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
