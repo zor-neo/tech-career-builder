@@ -5,9 +5,24 @@ const marketBtn = document.querySelector("#marketBtn");
 const chatButton = document.querySelector("#chatButton");
 const chatPanel = document.querySelector("#chatPanel");
 
+function defaultApiUrl() {
+  return ["localhost", "127.0.0.1"].includes(window.location.hostname)
+    ? "http://127.0.0.1:8000"
+    : window.location.origin;
+}
+
+function demoUserId() {
+  const stored = localStorage.getItem("demoUser");
+  if (stored) return stored;
+
+  const generated = `portfolio-${crypto.randomUUID()}`;
+  localStorage.setItem("demoUser", generated);
+  return generated;
+}
+
 const state = {
-  apiUrl: localStorage.getItem("apiUrl") || "http://127.0.0.1:8000",
-  demoUser: localStorage.getItem("demoUser") || "demo-user",
+  apiUrl: localStorage.getItem("apiUrl") || defaultApiUrl(),
+  demoUser: demoUserId(),
   run: null,
   selected: null,
   glossary: {}

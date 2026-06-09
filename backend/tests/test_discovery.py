@@ -185,6 +185,15 @@ def test_production_auth_accepts_verified_token(monkeypatch):
     assert auth.get_user_id(authorization=f"Bearer {token}") == "verified-user"
 
 
+def test_frontend_is_served_by_backend():
+    client = TestClient(app)
+
+    response = client.get("/")
+
+    assert response.status_code == 200
+    assert "The Discovery Gazette" in response.text
+
+
 def _difficulty_for(question_id):
     question = next(question for question in QUESTIONS if question["id"] == question_id)
     return question["difficulty_level"]

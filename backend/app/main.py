@@ -2,9 +2,11 @@ from __future__ import annotations
 
 from copy import deepcopy
 from functools import lru_cache
+from pathlib import Path
 
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 from .ai import generate_result, polish_reflection_text
 from .auth import get_user_id
@@ -173,6 +175,10 @@ def create_app() -> FastAPI:
         if not positions:
             raise HTTPException(status_code=404, detail="Role not found")
         return {"roleId": role_id, "positions": positions}
+
+    frontend_dir = Path(__file__).resolve().parents[2] / "frontend"
+    if frontend_dir.is_dir():
+        app.mount("/", StaticFiles(directory=frontend_dir, html=True), name="frontend")
 
     return app
 

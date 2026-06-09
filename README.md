@@ -66,10 +66,21 @@ For local classroom demos, the included `X-Demo-User` flow is intentionally simp
 
 ## Deployment checklist
 
-- Set `FRONTEND_ORIGIN` on Render to the deployed frontend origin.
-- Set `SUPABASE_JWT_SECRET` for authenticated production use, or explicitly opt into `ALLOW_DEMO_AUTH=true` for a disposable public demo.
-- Set the frontend API URL in browser local storage as `apiUrl` when the backend is hosted separately.
-- Do not commit `.env` files or SQLite databases.
+### Public portfolio demo on Render
+
+The included `render.yaml` deploys the FastAPI backend and static frontend together as one public service:
+
+1. Sign in to [Render](https://dashboard.render.com/).
+2. Choose **New > Blueprint**.
+3. Connect `https://github.com/zor-neo/tech-career-builder`.
+4. Approve the `career-builder-api` service and deploy it.
+5. Add the resulting `https://...onrender.com` URL to your resume, portfolio, and GitHub repository description.
+
+The portfolio configuration gives each browser an anonymous demo identity. It stores demo data in SQLite on Render's ephemeral free-service filesystem, so profiles can reset after restarts or deployments. Use Supabase or another durable database before storing real user data.
+
+For a production deployment, set `ALLOW_DEMO_AUTH=false`, configure verified authentication, use durable storage, and set `FRONTEND_ORIGIN` if the frontend is hosted separately.
+
+Do not commit `.env` files or SQLite databases.
 
 ## API
 

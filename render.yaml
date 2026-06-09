@@ -2,16 +2,17 @@ services:
   - type: web
     name: career-builder-api
     env: python
-    rootDir: backend
-    buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
     envVars:
       - key: ENVIRONMENT
         value: production
       - key: ALLOW_DEMO_AUTH
-        value: "false"
-      - key: FRONTEND_ORIGIN
-        sync: false
+        value: "true"
+      - key: DATABASE_PATH
+        value: /tmp/career_builder.db
       - key: GEMINI_API_KEY
         sync: false
       - key: SUPABASE_JWT_SECRET
